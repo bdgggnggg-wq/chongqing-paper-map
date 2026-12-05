@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0757a7">
+  <script data-page-load>
+    (() => {
+      const entryURL = window.location.href;
+      let failed = false;
+      function fail() {
+        failed = true;
+        const notice = document.getElementById("pageLoadError");
+        if (!notice) return;
+        notice.hidden = false;
+        document.getElementById("pageReload").href = entryURL;
+      }
+      const timer = window.setTimeout(() => {
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+          if (link.dataset.loaded !== "1") link.disabled = true;
+        });
+        fail();
+      }, 12000);
+      window.H5Load = { entryURL, fail, ready() {
+        this.complete = true;
+        window.clearTimeout(timer);
+        if (failed) fail();
+      } };
+      window.addEventListener("error", event => { if (event.error) fail(); });
+      ["pagereveal", "pageswap"].forEach(name => window.addEventListener(name, event => {
+        if (!window.H5EntryReady && event.viewTransition) {
+          event.viewTransition.ready.catch(() => {});
+          event.viewTransition.skipTransition();
+        }
+      }));
+    })();
+  </script>
+  <title>旅行札记 · 重庆山城旅行地图</title>
+  <script>
+    (() => {
+      const ids = ["jiefangbei", "shibatiti", "shanchengtrail", "elingfactory", "liziba", "ciqikou", "cableway", "hongyadong"];
+      const requested = new URLSearchParams(window.location.search).get("id");
+      const id = ids.includes(requested) ? requested : "jiefangbei";
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.type = "image/webp";
+      preload.fetchPriority = "high";
+      preload.href = `./images/posters/v-173cc886ba01/poster_${id}.webp`;
+      document.head.appendChild(preload);
+    })();
+  </script>
+  <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/v-6e218d392194/style.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link rel="stylesheet" href="./css/v-6e218d392194/entry.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <script src="./js/v-6e218d392194/navigation.js" defer></script>
+  <script src="./js/v-6e218d392194/detail-entry.js" defer></script>
+</head>
+<body class="detail-page">
+  <aside id="pageLoadError" role="alert" hidden style="position:fixed;z-index:2147483647;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:496px;margin:auto;padding:12px 16px;border:2px solid #082f5d;border-radius:12px;background:#fff8e9;color:#082f5d;font:14px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px #082f5d33">
+    <p style="margin:0">页面暂时没有加载完整，请重新打开。</p>
+    <a id="pageReload" href="./index.html" style="display:inline-block;margin-top:6px;padding:6px 12px;border:1px solid #082f5d;border-radius:6px;background:#ffc928;color:#082f5d;text-decoration:none">重新打开</a>
+  </aside>
+  <main class="detail-canvas">
+    <a class="detail-back round-button" id="backToMap" href="./map.html" aria-label="返回地图">←</a>
+    <header class="detail-hero image-frame" data-image-frame>
+      <img id="poster" width="640" height="1023" data-retry-image fetchpriority="high" alt="景点手绘插画">
+      <div class="image-fallback" data-image-error><span>插画暂时没有加载出来，札记仍可阅读</span><button type="button" data-image-retry>重新加载</button></div>
+      <div class="detail-hero__shade" aria-hidden="true"></div>
+      <div class="detail-title">
+        <p class="eyebrow" id="type"></p>
+        <h1 id="name"></h1>
+        <p id="summary"></p>
+      </div>
+    </header>
+    <article class="detail-sheet">
+      <p class="notice" id="invalidNotice" role="status" hidden></p>
+      <div class="detail-index">
+        <span id="number">01</span>
+        <p>山城旅行札记<br><small>CHONGQING TRAVEL NOTE</small></p>
+      </div>
+      <aside class="memory-note">
+        <p>这一站，记住</p>
+        <h2 id="memory"></h2>
+      </aside>
+      <div class="collect-row">
+        <div><strong>我的旅行贴纸</strong><span id="collectionCount">已收集 0 / 8</span></div>
+        <button class="collect-button" id="collectButton" type="button">收集这张贴纸 ＋</button>
+      </div>
+      <p class="collect-status" id="collectStatus" role="status" aria-live="polite"></p>
+      <section class="detail-section"><h2>关于这里</h2><p id="intro"></p></section>
+      <section class="detail-section"><h2>为什么停下脚步</h2><p id="reason"></p></section>
+      <section class="detail-section"><h2>试着这样拍</h2><p id="photo"></p></section>
+      <div class="detail-time"><span>建议游玩</span><strong id="time"></strong></div>
+      <div class="tags" id="tags" aria-label="景点标签"></div>
+      <a class="primary-button primary-button--dark" id="bottomBack" href="./map.html"><span>返回旅行地图</span><span aria-hidden="true">↑</span></a>
+      <p class="detail-footer-note">把喜欢的地方留在纸上，把下一次留给重庆。</p>
+    </article>
+    <noscript><p class="noscript-note">景点札记需要 JavaScript 才能显示。<a href="./map.html">返回地图</a></p></noscript>
+  </main>
+  <script src="./js/v-6e218d392194/data.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/travel.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/detail-view.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/detail.js" onerror="window.H5Load.fail()"></script>
+</body>
+</html>

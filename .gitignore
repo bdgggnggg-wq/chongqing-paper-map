@@ -1,0 +1,42 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+
+# Private materials and raw archives
+/private/
+/original-assets/
+/review/
+*.zip
+*.7z
+*.rar
+*.psd
+
+# Dependencies, caches and build output
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+dist/
+build/
+output/
+.playwright-cli/
+
+# Editor, OS and temporary files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak*
+*.swp
+*~

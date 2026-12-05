@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0757a7">
+  <script data-page-load>
+    (() => {
+      const entryURL = window.location.href;
+      let failed = false;
+      function fail() {
+        failed = true;
+        const notice = document.getElementById("pageLoadError");
+        if (!notice) return;
+        notice.hidden = false;
+        document.getElementById("pageReload").href = entryURL;
+      }
+      const timer = window.setTimeout(() => {
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+          if (link.dataset.loaded !== "1") link.disabled = true;
+        });
+        fail();
+      }, 12000);
+      window.H5Load = { entryURL, fail, ready() {
+        this.complete = true;
+        window.clearTimeout(timer);
+        if (failed) fail();
+      } };
+      window.addEventListener("error", event => { if (event.error) fail(); });
+      ["pagereveal", "pageswap"].forEach(name => window.addEventListener(name, event => {
+        if (!window.H5EntryReady && event.viewTransition) {
+          event.viewTransition.ready.catch(() => {});
+          event.viewTransition.skipTransition();
+        }
+      }));
+    })();
+  </script>
+  <meta name="description" content="沿着手绘路线认识重庆的八个地方，收集属于你的山城旅行贴纸。">
+  <title>重庆山城旅行地图</title>
+  <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/v-6e218d392194/style.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link rel="stylesheet" href="./css/v-6e218d392194/entry.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link rel="prefetch" href="./map.html?start=1" as="document">
+  <link rel="prefetch" href="./js/v-6e218d392194/map.js" as="script">
+  <link rel="prefetch" href="./css/v-6e218d392194/map-legacy.css" as="style">
+  <script src="./js/v-6e218d392194/navigation.js" defer></script>
+  <script src="./js/v-3a976b73424b/entry.js" defer data-page="cover"></script>
+</head>
+<body class="cover-page">
+  <aside id="pageLoadError" role="alert" hidden style="position:fixed;z-index:2147483647;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:496px;margin:auto;padding:12px 16px;border:2px solid #082f5d;border-radius:12px;background:#fff8e9;color:#082f5d;font:14px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px #082f5d33">
+    <p style="margin:0">页面暂时没有加载完整，请重新打开。</p>
+    <a id="pageReload" href="./index.html" style="display:inline-block;margin-top:6px;padding:6px 12px;border:1px solid #082f5d;border-radius:6px;background:#ffc928;color:#082f5d;text-decoration:none">重新打开</a>
+  </aside>
+  <main class="phone-canvas cover" id="cover">
+    <div class="cover__visual image-frame" data-image-frame>
+      <img class="cover__image" src="./images/cover/v-3101d9a45db0/cover_bg.webp" width="640" height="1137" fetchpriority="high" data-retry-image alt="蜡笔画里的重庆山城、桥梁与江景">
+      <div class="image-fallback" data-image-error>
+        <span>山城插画暂时没有加载出来</span>
+        <button type="button" data-image-retry>重新加载</button>
+      </div>
+    </div>
+    <div class="cover__wash" aria-hidden="true"></div>
+    <div class="mist mist--one" aria-hidden="true"></div>
+    <div class="mist mist--two" aria-hidden="true"></div>
+    <section class="cover__content">
+      <p class="eyebrow">CHONGQING · TRAVEL NOTES</p>
+      <h1><span>重庆山城</span>旅行地图</h1>
+      <p class="cover__lead">从楼宇走进街巷，<br>收集八种山城印象。</p>
+    </section>
+    <div class="cover__action">
+      <p class="cover-progress" id="coverProgress">八个地方，一场纸上的重庆漫游</p>
+      <a class="primary-button" id="startButton" href="./map.html?start=1">
+        <span id="startLabel">开始探索</span><span aria-hidden="true">→</span>
+      </a>
+      <button class="text-button cover-restart" id="restartButton" type="button" hidden>重新开始</button>
+    </div>
+    <noscript><p class="noscript-note">开启 JavaScript 可以保存贴纸进度。<a href="./map.html">直接查看地图 →</a></p></noscript>
+  </main>
+  <script src="./js/v-6e218d392194/data.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/travel.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/index.js" onerror="window.H5Load.fail()"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0757a7">
+  <script data-page-load>
+    (() => {
+      const entryURL = window.location.href;
+      let failed = false;
+      function fail() {
+        failed = true;
+        const notice = document.getElementById("pageLoadError");
+        if (!notice) return;
+        notice.hidden = false;
+        document.getElementById("pageReload").href = entryURL;
+      }
+      const timer = window.setTimeout(() => {
+        document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+          if (link.dataset.loaded !== "1") link.disabled = true;
+        });
+        fail();
+      }, 12000);
+      window.H5Load = { entryURL, fail, ready() {
+        this.complete = true;
+        window.clearTimeout(timer);
+        if (failed) fail();
+      } };
+      window.addEventListener("error", event => { if (event.error) fail(); });
+      ["pagereveal", "pageswap"].forEach(name => window.addEventListener(name, event => {
+        if (!window.H5EntryReady && event.viewTransition) {
+          event.viewTransition.ready.catch(() => {});
+          event.viewTransition.skipTransition();
+        }
+      }));
+    })();
+  </script>
+  <title>探索重庆 · 山城旅行地图</title>
+  <link rel="icon" href="./images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/v-6e218d392194/style.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link rel="stylesheet" href="./css/v-6e218d392194/entry.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link rel="stylesheet" href="./css/v-6e218d392194/map-legacy.css" onload="this.dataset.loaded='1'" onerror="window.H5Load.fail()">
+  <link id="hyStyles" rel="stylesheet" href="./css/v-e53ee88d8979/hongyadong.css" onload="this.dataset.loaded='1'" onerror="this.dataset.failed='1'">
+  <script src="./js/v-6e218d392194/navigation.js"></script>
+  <script src="./js/v-3a976b73424b/entry.js" data-page="map"></script>
+  <noscript><style>img[data-map-src] { display: none; }</style></noscript>
+</head>
+<body class="map-page map-legacy-page">
+  <aside id="pageLoadError" role="alert" hidden style="position:fixed;z-index:2147483647;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:496px;margin:auto;padding:12px 16px;border:2px solid #082f5d;border-radius:12px;background:#fff8e9;color:#082f5d;font:14px/1.6 system-ui,sans-serif;box-shadow:0 4px 16px #082f5d33">
+    <p style="margin:0">页面暂时没有加载完整，请重新打开。</p>
+    <a id="pageReload" href="./index.html" style="display:inline-block;margin-top:6px;padding:6px 12px;border:1px solid #082f5d;border-radius:6px;background:#ffc928;color:#082f5d;text-decoration:none">重新打开</a>
+  </aside>
+  <div class="cover-bridge" id="coverBridge" aria-hidden="true">
+    <div class="cover-bridge__frame">
+      <img class="cover-bridge__image" alt="" fetchpriority="high" decoding="async">
+      <div class="cover__wash cover-bridge__wash"></div>
+    </div>
+  </div>
+  <script>window.CoverEntry?.prepareBridge();</script>
+  <header class="map-nav">
+    <a class="round-button" href="./index.html" aria-label="返回首页">←</a>
+    <div class="map-nav__title"><strong id="progressText">旅程起点</strong><span>山城旅行地图</span></div>
+    <a class="collection-link" href="#collection" aria-label="查看我的旅行贴纸"><span aria-hidden="true">✦</span><span id="exploredText">贴纸 0 / 8</span></a>
+  </header>
+  <main class="map-canvas map-legacy" id="mapCanvas">
+    <section class="map-panel map-panel--intro map-scene map-scene--intro" data-screen="1">
+      <div class="map-intro__visual image-frame" data-image-frame>
+        <img fetchpriority="auto" decoding="async" loading="lazy" data-retry-image data-map-src="./images/map/v-7a6a3faa9868/map_bg_01.webp" width="640" height="1137" alt="山城旅行地图入口">
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_01.webp" width="640" height="1137" alt="山城旅行地图入口"></noscript>
+        <div class="image-fallback" data-image-error><span>插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      </div>
+      <div class="map-intro">
+        <p class="eyebrow">A HAND-DRAWN JOURNEY</p>
+        <h1>沿江而行<br>遇见重庆</h1>
+        <p>滑动地图，点击旅行贴纸<br>收集八种山城印象</p>
+      </div>
+      <a class="scroll-cue" href="#spot-jiefangbei"><span aria-hidden="true"></span>向下探索</a>
+    </section>
+    <div class="journey" id="journey">
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-jiefangbei" data-stop="jiefangbei" data-image-frame data-screen="2" data-hy-cx="0.635333333" data-hy-cy="0.626847291" style="--hy-left:47.333333%;--hy-top:47.413793%;--hy-width:32.400000%;--hy-height:30.541872%;--hy-cx:63.533333%;--hy-cy:62.684729%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_02.webp" width="640" height="1386" alt="解放碑地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/jiefangbei/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/jiefangbei/landmark.webp" width="243" height="496" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/jiefangbei/landmark.webp" width="243" height="496" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_02.webp" width="640" height="1386" alt="解放碑地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:47.33%;--y:47.41%;--w:32.40%;--h:30.54%;--hint-x:82%;--hint-y:16%;--delay:.1s" href="./detail.html?id=jiefangbei" data-spot="jiefangbei" aria-label="查看解放碑详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-shibatiti" data-stop="shibatiti" data-image-frame data-screen="3" data-hy-cx="0.046666667" data-hy-cy="0.689039409" style="--hy-left:-8.933333%;--hy-top:56.588670%;--hy-width:27.200000%;--hy-height:24.630542%;--hy-cx:4.666667%;--hy-cy:68.903941%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_05.webp" width="640" height="1386" alt="十八梯地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/shibatiti/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/shibatiti/landmark.webp" width="204" height="400" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/shibatiti/landmark.webp" width="204" height="400" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_05.webp" width="640" height="1386" alt="十八梯地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:0.00%;--y:56.59%;--w:18.27%;--h:24.63%;--hint-x:86%;--hint-y:16%;--delay:.15s" href="./detail.html?id=shibatiti" data-spot="shibatiti" aria-label="查看十八梯详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-shanchengtrail" data-stop="shanchengtrail" data-image-frame data-screen="4" data-hy-cx="0.781333333" data-hy-cy="0.396551724" style="--hy-left:50.666667%;--hy-top:22.105911%;--hy-width:54.933333%;--hy-height:35.098522%;--hy-cx:78.133333%;--hy-cy:39.655172%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_06.webp" width="640" height="1386" alt="山城步道地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/shanchengtrail/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/shanchengtrail/landmark.webp" width="412" height="570" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/shanchengtrail/landmark.webp" width="412" height="570" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_06.webp" width="640" height="1386" alt="山城步道地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:50.67%;--y:22.11%;--w:49.33%;--h:35.10%;--hint-x:70%;--hint-y:16%;--delay:.3s" href="./detail.html?id=shanchengtrail" data-spot="shanchengtrail" aria-label="查看山城步道详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-elingfactory" data-stop="elingfactory" data-image-frame data-screen="5" data-hy-cx="0.881333333" data-hy-cy="0.584051724" style="--hy-left:72.133333%;--hy-top:37.438424%;--hy-width:32.000000%;--hy-height:41.933498%;--hy-cx:88.133333%;--hy-cy:58.405172%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_08.webp" width="640" height="1386" alt="鹅岭二厂地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/elingfactory/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/elingfactory/landmark.webp" width="240" height="681" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/elingfactory/landmark.webp" width="240" height="681" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_08.webp" width="640" height="1386" alt="鹅岭二厂地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:72.13%;--y:37.44%;--w:27.87%;--h:41.93%;--hint-x:50%;--hint-y:16%;--delay:.2s" href="./detail.html?id=elingfactory" data-spot="elingfactory" aria-label="查看鹅岭二厂详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-liziba" data-stop="liziba" data-image-frame data-screen="6" data-hy-cx="0.685333333" data-hy-cy="0.455049261" style="--hy-left:33.733333%;--hy-top:26.724138%;--hy-width:69.600000%;--hy-height:37.561576%;--hy-cx:68.533333%;--hy-cy:45.504926%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_07.webp" width="640" height="1386" alt="李子坝地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/liziba/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/liziba/landmark.webp" width="522" height="610" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/liziba/landmark.webp" width="522" height="610" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_07.webp" width="640" height="1386" alt="李子坝地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:33.73%;--y:26.72%;--w:66.27%;--h:37.56%;--hint-x:80%;--hint-y:16%;--delay:.45s" href="./detail.html?id=liziba" data-spot="liziba" aria-label="查看李子坝详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-ciqikou" data-stop="ciqikou" data-image-frame data-screen="7" data-hy-cx="0.555333333" data-hy-cy="0.643165025" style="--hy-left:11.066667%;--hy-top:37.623153%;--hy-width:88.933333%;--hy-height:53.386700%;--hy-cx:55.533333%;--hy-cy:64.316502%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_09.webp" width="640" height="1386" alt="磁器口地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/ciqikou/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/ciqikou/landmark.webp" width="667" height="867" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/ciqikou/landmark.webp" width="667" height="867" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_09.webp" width="640" height="1386" alt="磁器口地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:11.07%;--y:37.62%;--w:88.93%;--h:53.39%;--hint-x:80%;--hint-y:16%;--delay:.35s" href="./detail.html?id=ciqikou" data-spot="ciqikou" aria-label="查看磁器口详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-cableway" data-stop="cableway" data-image-frame data-screen="8" data-hy-cx="0.864666667" data-hy-cy="0.731527094" style="--hy-left:62.000000%;--hy-top:61.699507%;--hy-width:48.933333%;--hy-height:22.906404%;--hy-cx:86.466667%;--hy-cy:73.152709%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_04.webp" width="640" height="1386" alt="长江索道地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/cableway/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/cableway/landmark.webp" width="367" height="372" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/cableway/landmark.webp" width="367" height="372" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_04.webp" width="640" height="1386" alt="长江索道地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:62.00%;--y:61.70%;--w:38.00%;--h:22.91%;--hint-x:70%;--hint-y:18%;--delay:.4s" href="./detail.html?id=cableway" data-spot="cableway" aria-label="查看长江索道详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene journey-stop image-frame" id="spot-hongyadong" data-stop="hongyadong" data-image-frame data-screen="9" data-hy-cx="0.760000000" data-hy-cy="0.463977833" style="--hy-left:46.933333%;--hy-top:32.389163%;--hy-width:58.133333%;--hy-height:28.017241%;--hy-cx:76.000000%;--hy-cy:46.397783%">
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_03.webp" width="640" height="1386" alt="洪崖洞地图场景">
+      
+      <div class="hy-scene" aria-hidden="true" hidden>
+        <div class="hy-camera"><div class="hy-world">
+          <div class="hy-background"><img data-hy-src="./images/2.5d/hongyadong/background.webp" width="750" height="1624" decoding="async" alt=""></div>
+          <img class="hy-shadow" data-hy-src="./images/2.5d/hongyadong/landmark.webp" width="436" height="455" decoding="async" alt="">
+          <div class="hy-landmark"><div class="hy-lift"><div class="hy-tilt"><img data-hy-src="./images/2.5d/hongyadong/landmark.webp" width="436" height="455" decoding="async" alt=""></div></div></div>
+        </div></div>
+      </div>
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_03.webp" width="640" height="1386" alt="洪崖洞地图场景"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+      <a class="spot-link spot-hotspot" style="--x:46.93%;--y:32.39%;--w:53.07%;--h:28.02%;--hint-x:75%;--hint-y:12%;--delay:.25s" href="./detail.html?id=hongyadong" data-spot="hongyadong" aria-label="查看洪崖洞详情">
+        <span class="hotspot-ring" aria-hidden="true"></span>
+        <span class="map-hotspot-meta" aria-hidden="true"><span class="spot-state">待收集</span><span class="stop-category"></span><span class="spot-teaser"></span></span>
+      </a>
+    </section>
+    <section class="map-panel map-scene map-scene--end image-frame" data-screen="10" data-image-frame>
+      <img decoding="async" data-retry-image loading="lazy" data-map-src="./images/map/v-7a6a3faa9868/map_bg_10.webp" width="640" height="1137" alt="重庆山城旅行地图终点">
+      <noscript><img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="./images/map/v-7a6a3faa9868/map_bg_10.webp" width="640" height="1137" alt="重庆山城旅行地图终点"></noscript>
+      <div class="image-fallback" data-image-error><span>地图插画暂时没有加载出来</span><button type="button" data-image-retry>重新加载</button></div>
+    </section>
+    </div>
+    <section class="map-panel map-panel--outro" id="collection" data-screen="10">
+      <div class="map-outro" id="mapOutro">
+        <p class="eyebrow" id="outroEyebrow">MY CHONGQING COLLECTION</p>
+        <h2 id="outroTitle">把山城<br>贴进你的旅程</h2>
+        <p id="outroCopy">打开景点札记，收下喜欢的旅行贴纸。</p>
+        <p class="collection-tally"><strong id="collectionTotal">0</strong><span>/ 8 张旅行贴纸</span></p>
+        <ol class="collection-grid" id="collectionGrid" aria-label="我的八张旅行贴纸"></ol>
+        <a class="primary-button primary-button--dark" id="nextSpot" href="#spot-jiefangbei"><span>去发现第一站</span><span aria-hidden="true">↑</span></a>
+        <div class="outro-links"><a href="./index.html">回到封面</a><button class="text-button" id="restartJourney" type="button" hidden>重新收集</button></div>
+        <p class="map-note">这是一场纸上的漫游。<br>下一次，带着好奇心亲自抵达。</p>
+      </div>
+    </section>
+    <noscript><p class="noscript-note">开启 JavaScript 可以收集贴纸与保存进度；你仍可点击景点阅读札记。</p></noscript>
+  </main>
+  <template id="hyDetailTemplate">
+    <main class="detail-canvas">
+      <a class="detail-back round-button" id="backToMap" href="./map.html?spot=hongyadong&amp;resume=1" aria-label="返回地图">←</a>
+      <header class="detail-hero hy-detail-hero image-frame" data-image-frame>
+        <img id="poster" width="640" height="1023" data-retry-image fetchpriority="high" alt="洪崖洞手绘插画">
+        <div class="image-fallback" data-image-error><span>插画暂时没有加载出来，札记仍可阅读</span><button type="button" data-image-retry>重新加载</button></div>
+        <div class="detail-hero__shade" aria-hidden="true"></div>
+        <div class="detail-title"><p class="eyebrow" id="type"></p><h1 id="name"></h1><p id="summary"></p></div>
+      </header>
+      <article class="detail-sheet">
+        <p class="notice" id="invalidNotice" role="status" hidden></p>
+        <div class="detail-index"><span id="number">08</span><p>山城旅行札记<br><small>CHONGQING TRAVEL NOTE</small></p></div>
+        <aside class="memory-note"><p>这一站，记住</p><h2 id="memory"></h2></aside>
+        <div class="collect-row"><div><strong>我的旅行贴纸</strong><span id="collectionCount">已收集 0 / 8</span></div><button class="collect-button" id="collectButton" type="button">收下这张贴纸 ＋</button></div>
+        <p class="collect-status" id="collectStatus" role="status" aria-live="polite"></p>
+        <section class="detail-section"><h2>关于这里</h2><p id="intro"></p></section>
+        <section class="detail-section"><h2>为什么停下脚步</h2><p id="reason"></p></section>
+        <section class="detail-section"><h2>试着这样拍</h2><p id="photo"></p></section>
+        <div class="detail-time"><span>建议游玩</span><strong id="time"></strong></div>
+        <div class="tags" id="tags" aria-label="景点标签"></div>
+        <a class="primary-button primary-button--dark" id="bottomBack" href="./map.html?spot=hongyadong&amp;resume=1"><span>返回旅行地图</span><span aria-hidden="true">↑</span></a>
+        <p class="detail-footer-note">把喜欢的地方留在纸上，把下一次留给重庆。</p>
+      </article>
+    </main>
+  </template>
+  <script src="./js/v-6e218d392194/data.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/travel.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/map.js" onerror="window.H5Load.fail()"></script>
+  <script src="./js/v-6e218d392194/gsap.min.js" defer></script>
+  <script src="./js/v-6e218d392194/detail-view.js" defer></script>
+  <script src="./js/v-6e218d392194/paper-world.js" defer></script>
+</body>
+</html>
