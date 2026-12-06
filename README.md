@@ -2,6 +2,8 @@
 
 面向手机浏览的重庆旅行主题 H5。访客从封面进入沿江展开的滚动路线，点开地标阅读旅行札记，并把喜欢的景点收进贴纸册。项目展示移动端叙事、分层场景动画，以及纯静态网页如何保存浏览进度。
 
+[打开在线演示](https://bdgggnggg-wq.github.io/chongqing-paper-map/)
+
 ## 主要功能
 
 - **八站滚动路线**。沿解放碑、十八梯、山城步道、鹅岭二厂、李子坝、磁器口、长江索道和洪崖洞浏览，可通过顶部导航返回封面或打开贴纸册。
@@ -49,9 +51,9 @@ AI 辅助记录覆盖本次作品集整理。先用 Codex 梳理页面入口、�
 
 ## 当前状态与部署
 
-项目处于可本地运行的作品集演示阶段。景点文案和路线用于展示交互，路线为示意。贴纸状态仅保存在当前浏览器，清除站点数据会重置进度。在线演示待发布。
+项目已发布作品集演示。景点文案和路线用于展示交互，路线为示意。贴纸状态仅保存在当前浏览器，清除站点数据会重置进度。
 
-页面、脚本和图片均可由静态服务器直接提供，资源采用相对路径，支持 GitHub Pages 项目站点的子路径。公开仓库可在 **Settings → Pages** 中选择 **Deploy from a branch**，发布源设为 `main` 和 `/(root)`。仓库根目录的 `.nojekyll` 会保留静态文件的原有目录结构。 [GitHub Pages 发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+项目通过 GitHub Pages 从 `main` 分支根目录发布。站点使用相对资源路径，通过 `.nojekyll` 直接提供页面、脚本和图片。 [GitHub Pages 发布源文档](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## 素材与第三方许可
 
